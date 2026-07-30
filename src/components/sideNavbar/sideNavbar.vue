@@ -10,10 +10,10 @@
       <div class="mb-1"></div>
       <ul class="navbar-nav m-lg-auto">
         <li class="nav-item">
-          <router-link class="nav-link" to="/">主页</router-link>
+          <router-link class="nav-link" :class="{'active':(curRouteName=='home')}" aria-current="page" :to="{ name: 'home'}">主页</router-link>
         </li>
         <li class="nav-item">
-          <router-link class="nav-link" to="/blog">博客</router-link>
+          <router-link class="nav-link" :class="{'active':(curRouteName=='blog' || curRouteName?.startsWith('blogContent-'))}" aria-current="page" :to="{ name: 'blog'}">博客</router-link>
         </li>
       </ul>
       <ul class="navbar-nav flex-row flex-wrap d-flex justify-content-evenly nav-2">
@@ -62,9 +62,12 @@
 </template>
 
 <script setup lang="ts">
-import { onMounted, type Ref, ref} from 'vue';
+import {onMounted, type Ref, ref, watch} from 'vue';
 //import {themeSync} from '@/ts/themeSync';
 import {curSelTheme, doThemeSel, themeIcon, init as themeInit} from "@/components/sideNavbar/ts/theme.ts";
+import {useRoute} from "vue-router";
+
+const route = useRoute();
 
 const leftSideNavbar: Ref<HTMLElement|null>=ref(null);
 const sideNavbar: Ref<HTMLElement | null>=ref(null);
@@ -103,6 +106,17 @@ onMounted(()=>{
 themeInit();
 
 //const {theme/*, toggleTheme*/} = themeSync();
+
+//region curRouteName
+const curRouteName:Ref<string|undefined>=ref(undefined);
+watch(
+    ()=>route.name,
+    ()=>{routeName_onChange();}
+)
+function routeName_onChange(){
+  curRouteName.value=route.name as string|undefined;
+}
+//endregion
 </script>
 
 <style scoped lang="scss">
@@ -137,6 +151,13 @@ $navbar-left_width: 5rem;
   border-radius: 0 3.82% 61.8% 0;
   box-shadow: 2px 0 10px rgba(0,0,0,0.1);
   z-index: 500;
+
+  .nav-link{
+    &.active{
+      color: var(--bs-body-color);
+      background: var(--bs-navbar-active-color);
+    }
+  }
 }
 
 
