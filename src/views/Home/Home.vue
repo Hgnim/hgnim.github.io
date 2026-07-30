@@ -337,7 +337,7 @@
               >
                 <div class="card-body" data-allow-wheel data-allow-keydown data-allow-touch>
                   <h5><strong>联系我</strong></h5>
-                  <span>电子邮箱：<a href="mailto:hgn1m@outlook.com">hgn1m@outlook.com</a></span>
+                  <span>电子邮箱：<a href="mailto:hagnimik@outlook.com">hagnimik@outlook.com</a></span>
                 </div>
               </div>
             </div>
