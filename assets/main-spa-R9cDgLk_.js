@@ -1,0 +1,1 @@
+import{c as p}from"./runtime-dom.esm-bundler-BjqNIFqb.js";import{r,A as o}from"./virtual_svg-icons-register-BmcA2lDk.js";import"./bootstrap.esm--3AG11oG.js";import"./blogDataBaseUrl-DfYA0gTg.js";import"./app-CFAkWAIZ.js";function s(){p(o).use(r).mount("#app")}export{s as default};
