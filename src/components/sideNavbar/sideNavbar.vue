@@ -12,9 +12,6 @@
         <li class="nav-item">
           <router-link class="nav-link" :class="{'active':(curRouteName=='home')}" aria-current="page" :to="{ name: 'home'}">主页</router-link>
         </li>
-        <li class="nav-item">
-          <router-link class="nav-link" :class="{'active':(curRouteName=='blog' || curRouteName?.startsWith('blogContent-'))}" aria-current="page" :to="{ name: 'blog'}">博客</router-link>
-        </li>
       </ul>
       <ul class="navbar-nav flex-row flex-wrap d-flex justify-content-evenly nav-2">
         <li class="nav-item dropdown unSelectable w-100">
