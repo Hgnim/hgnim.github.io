@@ -1,11 +1,12 @@
 <template>
-  <side-navbar />
+  <!--<side-navbar />
   <div id="view">
   <router-view />
-  </div>
+  </div>-->
+  <span>网页正在翻新中……</span>
 </template>
 <script setup lang="ts">
-import sideNavbar from "@/components/sideNavbar/sideNavbar.vue";
+//import sideNavbar from "@/components/sideNavbar/sideNavbar.vue";
 
 if (!import.meta.env.SSR) {
   import('pace-js').then((module) => {
