@@ -4,8 +4,7 @@
   "type": "module",
   "scripts": {
     "copy-files": "node script/copySvgIcons.js",
-    "download-files": "node script/downloadBlogData.js",
-    "before-build": "npm run copy-files && npm run download-files",
+    "before-build": "npm run copy-files",
     "type-check": "vue-tsc -b",
     "dev": "npm run dev:spa",
     "dev:spa": "cross-env VITE_RENDER_MODE=spa vite",

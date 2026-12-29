@@ -1,6 +1,5 @@
 import {createMemoryHistory, createRouter, createWebHashHistory, createWebHistory} from 'vue-router'
 import renderMode from "@/ts/env/renderMode.ts";
-import blogRouter from "@/router/blog.router.ts";
 
 export default createRouter({
     history: (()=>{
@@ -21,7 +20,6 @@ export default createRouter({
             name: 'home',
             component: ()=>import('@/views/Home/Home.vue'),
         },
-        ...blogRouter,
 
         {
             path: '/404',//使预渲染工具构建一个404.html以供github page使用
