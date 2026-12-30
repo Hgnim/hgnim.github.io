@@ -14,5 +14,3 @@ node_modules
 npm-debug.log*
 
 localOnly
-src/assets/_svg
-src/assets/_blogData

@@ -1,12 +1,10 @@
 import {defineConfig} from 'vite';
 import vue from '@vitejs/plugin-vue';
 import path from 'path';
-import postcssPrefixwrap from 'postcss-prefixwrap';
 import renderMode from "./src/ts/env/renderMode.node.ts";
 import {isDev, isProd, mode} from "./src/ts/env/packMode.node.ts";
 import fs from 'fs';
 import {createHtmlPlugin} from "vite-plugin-html";
-import {createSvgIconsPlugin} from "vite-plugin-svg-icons";
 
 const distPath=path.resolve(__dirname, 'dist');
 
@@ -20,13 +18,6 @@ export default defineConfig(({}) => {
             vue(),
             createHtmlPlugin({
                 minify: true,
-            }),
-            createSvgIconsPlugin({
-                iconDirs: [//获取svg的目录
-                    path.resolve(__dirname, 'src/assets/_svg'),
-                ],
-                symbolId: 'svg-[dir]-[name]',
-                customDomId: '__svg__icons__dom__',
             }),
         ],
         resolve: {
@@ -50,38 +41,6 @@ export default defineConfig(({}) => {
                         'if-function',//静默if()的警告
                     ]
                 }
-            },
-            postcss: {
-                plugins: [
-                    postcssPrefixwrap(//https://terminalcss.xyz/
-                        '.terminal-wrap',
-                        {
-                            //@ts-expect-error 其支持正则表达式，但类型定义为string[]，故可忽略
-                            whitelist: [/node_modules[\\\/]terminal\.css/] //as unknown as string[]
-                        }
-                    ),
-                    postcssPrefixwrap(//https://animate.style/
-                        '.animate-wrap',
-                        {
-                            //@ts-expect-error 其支持正则表达式，但类型定义为string[]，故可忽略
-                            whitelist: [/node_modules[\\\/]animate\.css/]
-                        }
-                    ),
-                    postcssPrefixwrap(//http://ianlunn.github.io/Hover/
-                        '.hover-wrap',
-                        {
-                            //@ts-expect-error 其支持正则表达式，但类型定义为string[]，故可忽略
-                            whitelist: [/node_modules[\\\/]hover\.css/]
-                        }
-                    ),
-                    postcssPrefixwrap(//github-markdown-css
-                        '.github-markdown_wrap',
-                        {
-                            //@ts-expect-error 其支持正则表达式，但类型定义为string[]，故可忽略
-                            whitelist: [/node_modules[\\\/]github-markdown-css/]
-                        },
-                    )
-                ],
             },
         },
         ssgOptions: renderMode == 'ssg' ? {
